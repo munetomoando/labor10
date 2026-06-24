@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人的資本投資のタイミング ― 三期間モデル（内点解）| 労働経済論 補助教材</title>
+<meta name="author" content="安藤至大">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root{
+  --ink:#1f2937; --ink-soft:#4b5563; --muted:#6b7280;
+  --accent:#1e3a8a; --accent-2:#0e7490; --accent-3:#b45309;
+  --bg:#fafaf7; --surface:#ffffff; --line:#e5e7eb; --line-soft:#f1f1ec;
+  --highlight:#fef3c7; --good:#047857; --danger:#b91c1c;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; background:var(--bg); color:var(--ink-soft);
+  font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-feature-settings:"palt"; -webkit-font-smoothing:antialiased;
+  line-height:1.75;
+}
+.page{max-width:880px; margin:0 auto; padding:32px 24px 80px;}
+section{margin:40px 0;}
+h1,h2,h3{color:var(--accent); line-height:1.25;}
+h2.section-title{
+  font-size:22px; font-weight:900; color:var(--ink);
+  border-bottom:2px solid var(--line); padding-bottom:8px; margin:0 0 14px;
+  display:flex; align-items:center; gap:10px;
+}
+h3{font-size:17px; font-weight:700; margin:28px 0 10px;}
+p{margin:10px 0;}
+strong{color:var(--ink); font-weight:700;}
+.mono{font-family:"JetBrains Mono",monospace;}
+
+/* Cover */
+.cover{
+  border-left:6px solid var(--accent); padding:20px 24px;
+  background:linear-gradient(180deg,#ffffff 0%,#f5f7fc 100%);
+  border-radius:4px 14px 14px 4px; box-shadow:0 1px 3px rgba(15,23,42,.05);
+}
+.cover .eyebrow{font-size:11px; font-weight:700; letter-spacing:.2em; color:var(--muted);}
+.cover h1{font-size:28px; font-weight:900; margin:6px 0 6px;}
+.cover .sub{font-size:14px; color:var(--ink-soft);}
+
+/* Step badge */
+.step-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:36px; height:28px; padding:0 10px; border-radius:999px;
+  font-size:12px; font-weight:700; letter-spacing:.08em; color:#fff;
+}
+.step-badge.intro{background:var(--accent);}
+.step-badge.step1{background:var(--accent-2);}
+.step-badge.step2{background:var(--accent-3);}
+.step-badge.summary{background:var(--accent);}
+
+/* Callout / Note / Card */
+.callout{background:#ecfeff; border-left:4px solid var(--accent-2);
+  border-radius:4px 10px 10px 4px; padding:12px 16px; margin:14px 0;}
+.callout.step2{background:#fff7ed; border-left-color:var(--accent-3);}
+.callout ul{margin:6px 0; padding-left:20px;}
+.callout li{margin:4px 0;}
+.note{background:#fffbeb; border:1px solid #fde68a; border-radius:10px;
+  padding:14px 16px; font-size:14.5px; margin:14px 0;}
+.note .tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em;
+  color:#92400e; margin-right:8px;}
+
+/* Math */
+.math-block{background:#f8f8f3; border:1px dashed #d6d3c7; border-radius:10px;
+  padding:14px 18px; margin:14px 0; font-size:16px; overflow-x:auto;}
+
+/* Graph */
+.graph-wrap{background:var(--surface); border:1px solid var(--line);
+  border-radius:14px; padding:18px; margin:18px 0; box-shadow:0 1px 3px rgba(15,23,42,.04);}
+.graph-title{font-size:13px; font-weight:700; color:var(--muted);
+  letter-spacing:.06em; margin-bottom:10px;}
+canvas{width:100%; display:block;}
+#cv-bars{height:230px;}
+#cv-path{height:230px;}
+
+/* Controls */
+.controls{display:flex; flex-wrap:wrap; gap:16px 24px; margin:16px 0 4px;}
+.control{flex:1 1 200px; min-width:180px;}
+.control label{display:block; font-size:12px; font-weight:700; color:var(--ink-soft); margin-bottom:4px;}
+.control input[type=range]{width:100%; accent-color:var(--accent);}
+.readout{font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink);
+  background:#f5f5ef; border-radius:6px; padding:3px 8px; display:inline-block;}
+
+.readout-panel{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px;
+  padding-top:12px; border-top:1px solid var(--line-soft);}
+.readout-panel .item{font-size:13px; color:var(--ink-soft);}
+.readout-panel .k{color:var(--muted); margin-right:4px;}
+.readout-panel .v{font-family:"JetBrains Mono",monospace; color:var(--ink); font-weight:500;}
+
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:12.5px; color:var(--muted); align-items:center;}
+.legend .it{display:inline-flex; align-items:center; gap:6px;}
+.legend .sw{width:14px; height:3px; border-radius:2px; display:inline-block;}
+.legend .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+.verdict{margin-top:12px; padding:12px 14px; background:#ecfeff; border:1px solid #a5f3fc;
+  border-radius:10px; font-size:14px; line-height:1.7;}
+.verdict.warn{background:#fff7ed; border-color:#fed7aa;}
+.verdict .ok{color:var(--good); font-weight:700;}
+
+/* Table */
+table{border-collapse:collapse; width:100%; font-size:14px; margin:12px 0;}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:center;}
+th{background:#f5f5ef; font-weight:700; color:var(--ink);}
+td.highlight{background:var(--highlight); font-weight:700;}
+td.lead{text-align:left; font-weight:700; color:var(--ink); background:#fbfbf8;}
+
+.foot{margin-top:48px; padding-top:16px; border-top:1px solid var(--line);
+  font-size:12.5px; color:var(--muted); text-align:right;}
+
+@media (max-width:620px){
+  .page{padding:20px 14px 60px;}
+  .cover h1{font-size:23px;}
+  h2.section-title{font-size:19px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="eyebrow">労働経済論 第10回 補助教材</div>
+    <h1>人的資本投資のタイミング ― 三期間モデル</h1>
+    <div class="sub">収穫逓減を入れると、投資は若年期ほど多く・最終期はゼロ ― 内点解で「逓減する投資経路」を導く</div>
+  </div>
+
+  <section id="intro">
+    <h2 class="section-title"><span class="step-badge intro">導入</span>なぜ「線形」だと駄目なのか</h2>
+    <p>各期に時間の一部を「将来のための人的資本投資」に回し、残りで働く。投資は<strong>若いうちほど多く、最後の期はゼロ</strong>になる ― これがBen-Porath型モデルの基本メッセージだ。ところが、産出が投資量について<strong>線形（収穫一定）</strong>だと、最適解は「若いとき全部投資・あとはゼロ」という<strong>端点解</strong>に潰れてしまい、滑らかな逓減は出ない。</p>
+    <p>そこで<strong>投資の収穫逓減</strong>を最小限の形で入れる。これだけで、$n_1>n_2>n_3=0$ という内点の逓減経路が、後ろ向き帰納法から閉じた式で導ける。</p>
+  </section>
+
+  <section id="model">
+    <h2 class="section-title"><span class="step-badge step1">モデル</span>設定</h2>
+    <p>期は $t=1,2,3$（若年・中年・終盤）。人的資本を $H_t$ とし、基準を $H_1=1$ とする。各期、使える時間のうち割合 $n_t\in[0,1]$ を<strong>投資</strong>に、残り $1-n_t$ を<strong>労働</strong>に充てる。</p>
+
+    <div class="callout">
+      <ul>
+        <li>$d\in(0,1)$：人的資本の<strong>減耗率</strong>（残存率は $1-d$）</li>
+        <li>$b$：<strong>投資の生産性</strong>（学習効率）</li>
+        <li>$\beta\in(0,1]$：将来をどれだけ重視するかの<strong>割引因子</strong></li>
+      </ul>
+    </div>
+
+    <p>所得（産出）と人的資本の蓄積を、次のように与える。</p>
+    <div class="math-block">
+    $$\text{所得}\quad y_t=H_t\,(1-n_t),\qquad
+      \text{蓄積}\quad H_{t+1}=H_t\Bigl[(1-d)+b\sqrt{n_t}\,\Bigr]$$
+    </div>
+    <p>ポイントは投資の項 $b\sqrt{n_t}$ の<strong>平方根</strong>だ。$\sqrt{n_t}$ は単調に増えるが増え方は鈍る（＝<strong>収穫逓減</strong>）。「勉強時間を2倍にしても、身につく技能は2倍までは増えない」という直感に対応する。所得 $y_t$ 側は線形のまま ― 凹性は蓄積側だけに最小限入れている。</p>
+    <p>労使で折半する設定にしても各期の取り分が半分になるだけで最適な $n_t$ は変わらないため、ここでは個人の生涯所得</p>
+    <div class="math-block">
+    $$W=y_1+\beta\,y_2+\beta^2\,y_3\ \longrightarrow\ \max_{n_1,n_2,n_3}$$
+    </div>
+    <p>を最大にする投資経路 $(n_1,n_2,n_3)$ を考える。</p>
+  </section>
+
+  <section id="solve">
+    <h2 class="section-title"><span class="step-badge step1">解法</span>後ろ向き帰納法（閉じた式で解ける）</h2>
+
+    <h3>第3期 ― 投資する理由がない</h3>
+    <p>将来がないので、投資しても見返りがない。$y_3=H_3(1-n_3)$ は $n_3$ について減少するだけ。</p>
+    <div class="math-block">$$\boxed{\,n_3^{*}=0\,},\qquad V_3=H_3$$</div>
+
+    <h3>第2期 ― 翌期のために少し投資する</h3>
+    <p>$H_t$ が掛け算で外に出るので、価値関数は $V_2=H_2\cdot K_2$ の形になり、$H_2$ の大きさによらず最適 $n_2$ が決まる。$y_2+\beta y_3$ を $n_2$ で最大化すると</p>
+    <div class="math-block">
+    $$\frac{\partial}{\partial n_2}\Bigl[(1-n_2)+\beta\bigl((1-d)+b\sqrt{n_2}\bigr)\Bigr]
+      =-1+\frac{\beta b}{2\sqrt{n_2}}=0
+      \ \Longrightarrow\ \boxed{\,n_2^{*}=\Bigl(\tfrac{\beta b}{2}\Bigr)^{2}}$$
+    </div>
+    <p>このときの「$H_2$ 1単位あたりの価値」は $\;K_2=1+\beta(1-d)+n_2^{*}\;$ とまとまる。</p>
+
+    <h3>第1期 ― 回収期間が長いので最も多く投資する</h3>
+    <p>第1期は $V_1=y_1+\beta V_2=H_1\bigl[(1-n_1)+\beta K_2\bigl((1-d)+b\sqrt{n_1}\bigr)\bigr]$ を $n_1$ で最大化する。同じ形の1階条件から</p>
+    <div class="math-block">
+    $$\boxed{\,n_1^{*}=\Bigl(\tfrac{\beta K_2 b}{2}\Bigr)^{2}=K_2^{\,2}\,n_2^{*}\,}$$
+    </div>
+    <p>$K_2=1+\beta(1-d)+n_2^{*}>1$ なので、必ず</p>
+    <div class="math-block">$$n_1^{*}\;>\;n_2^{*}\;>\;n_3^{*}=0$$</div>
+    <p>となり、<strong>若年期ほど投資が多く、最終期はゼロ</strong>という逓減経路が内点で得られる。各期の目的関数は $n_t$ について凹なので、$\sqrt{}$ の値が大きくなりすぎる場合（とても学習効率が高い若者など）は $n_t=1$ の端点に貼り付く ― これも自然に表現される。</p>
+  </section>
+
+  <section id="calc">
+    <h2 class="section-title"><span class="step-badge step2">計算機</span>パラメータを動かす</h2>
+    <p>$b$（学習効率）・$d$（減耗）・$\beta$（将来重視度）を動かして、最適な投資経路 $n_1,n_2,n_3$ と、人的資本 $H_t$・所得 $y_t$ の生涯プロファイルがどう変わるかを確かめよう。</p>
+
+    <div class="graph-wrap">
+      <div class="graph-title">最適な投資割合 n₁, n₂, n₃（年齢別）</div>
+      <canvas id="cv-bars"></canvas>
+      <div class="legend">
+        <span class="it"><span class="dot" style="background:#0e7490"></span>投資割合 nₜ</span>
+        <span class="it"><span class="sw" style="background:#94a3b8;height:2px"></span>労働 1−nₜ は残り</span>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label>学習効率 b <span class="readout" id="r-b">0.80</span></label>
+          <input type="range" id="s-b" min="0.2" max="1.2" step="0.01" value="0.8">
+        </div>
+        <div class="control">
+          <label>減耗率 d <span class="readout" id="r-d">0.30</span></label>
+          <input type="range" id="s-d" min="0.05" max="0.8" step="0.01" value="0.3">
+        </div>
+        <div class="control">
+          <label>割引因子 β <span class="readout" id="r-beta">1.00</span></label>
+          <input type="range" id="s-beta" min="0.6" max="1" step="0.01" value="1">
+        </div>
+      </div>
+
+      <div class="readout-panel">
+        <span class="item"><span class="k">n₁*：</span><span class="v" id="o-n1">—</span></span>
+        <span class="item"><span class="k">n₂*：</span><span class="v" id="o-n2">—</span></span>
+        <span class="item"><span class="k">n₃*：</span><span class="v" id="o-n3">0.000</span></span>
+        <span class="item"><span class="k">生涯所得 W：</span><span class="v" id="o-W">—</span></span>
+      </div>
+      <div class="verdict" id="verdict">—</div>
+    </div>
+
+    <div class="graph-wrap">
+      <div class="graph-title">生涯プロファイル：人的資本 Hₜ と 所得 yₜ</div>
+      <canvas id="cv-path"></canvas>
+      <div class="legend">
+        <span class="it"><span class="sw" style="background:#0e7490"></span>人的資本 Hₜ</span>
+        <span class="it"><span class="sw" style="background:#b45309"></span>所得 yₜ = Hₜ(1−nₜ)</span>
+        <span class="it"><span class="dot" style="background:#b45309"></span>各期の所得</span>
+      </div>
+      <div class="readout-panel">
+        <span class="item"><span class="k">H₁,H₂,H₃：</span><span class="v" id="o-H">—</span></span>
+        <span class="item"><span class="k">y₁,y₂,y₃：</span><span class="v" id="o-y">—</span></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="tag">読み取りのコツ</span>
+      $d$ を上げると <strong>n₁ だけが大きく縮む</strong>（n₂ はほぼ不変）。早期投資ほど減耗に長くさらされ回収しにくいからだ。$\beta$ を下げる（将来を軽視）と全体的に投資が減り、$b$ を上げると全期で投資が増える。
+    </div>
+  </section>
+
+  <section id="static">
+    <h2 class="section-title"><span class="step-badge step2">比較静学</span>パラメータが効く向き</h2>
+    <table>
+      <thead>
+        <tr><th>変化</th><th>n₁*</th><th>n₂*</th><th>n₃*</th><th>直感</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lead">減耗 d ↑</td><td class="highlight">減る</td><td>不変</td><td>0</td><td>早期投資は回収まで長く減耗にさらされる</td></tr>
+        <tr><td class="lead">学習効率 b ↑</td><td>増える</td><td>増える</td><td>0</td><td>同じ時間で多く身につくので投資が得</td></tr>
+        <tr><td class="lead">将来重視 β ↑</td><td>増える</td><td>増える</td><td>0</td><td>将来の見返りを高く評価する</td></tr>
+      </tbody>
+    </table>
+    <p>$n_2^{*}=(\beta b/2)^2$ が $d$ を含まないのは、第2期の投資が翌期（第3期）にすぐ使われ、それ以上は減耗にさらされないからだ。一方 $n_1^{*}=K_2^{2}\,n_2^{*}$ は $K_2=1+\beta(1-d)+n_2^{*}$ を通じて $d$ に依存し、減耗が大きいほど縮む。</p>
+  </section>
+
+  <section id="summary">
+    <h2 class="section-title"><span class="step-badge summary">まとめ</span></h2>
+    <div class="callout">
+      <ul>
+        <li><strong>線形（収穫一定）だと端点解</strong>になり、滑らかな逓減は出ない。蓄積に $\sqrt{n_t}$ の<strong>収穫逓減</strong>を入れるのが鍵。</li>
+        <li>後ろ向き帰納法で閉じた式：$n_3^{*}=0$、$n_2^{*}=(\beta b/2)^2$、$n_1^{*}=K_2^{2}n_2^{*}$（$K_2=1+\beta(1-d)+n_2^{*}$）。</li>
+        <li>つねに $n_1^{*}>n_2^{*}>n_3^{*}=0$。<strong>若年期ほど投資が多く、終盤はゼロ</strong>。これは生産性が中年でピークを迎える逆U字とも整合する。</li>
+        <li>減耗 $d$ は<strong>早期投資を最も強く抑える</strong>。長期雇用や技能の持ち運び（一般的技能）が、早期投資を後押しする理由がここにある。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">作成：安藤至大 ／ 労働経済論 第10回 補助教材</div>
+</div>
+
+<script>
+/* =====================================================================
+   三期間 人的資本投資モデル（√n 収穫逓減版）
+   y_t = H_t(1-n_t),  H_{t+1}=H_t[(1-d)+b√n_t],  W=y1+β y2+β² y3
+   閉形解： n3=0, n2=(βb/2)², K2=1+β(1-d)+n2, n1=K2²·n2 （各 [0,1] に制約）
+   各期の目的関数は n_t について凹なので [0,1] へのクランプが正しい制約付き最適。
+   ===================================================================== */
+(function(){
+  const sB=document.getElementById("s-b"), sD=document.getElementById("s-d"), sBe=document.getElementById("s-beta");
+  if(!sB) return;
+  const rB=document.getElementById("r-b"), rD=document.getElementById("r-d"), rBe=document.getElementById("r-beta");
+  const oN1=document.getElementById("o-n1"), oN2=document.getElementById("o-n2");
+  const oW=document.getElementById("o-W"), oH=document.getElementById("o-H"), oY=document.getElementById("o-y");
+  const verdict=document.getElementById("verdict");
+  const cvBars=document.getElementById("cv-bars"), cvPath=document.getElementById("cv-path");
+  const dpr=window.devicePixelRatio||1;
+  const clamp01=x=>Math.max(0,Math.min(1,x));
+
+  function solve(b,d,beta){
+    const n2=clamp01((beta*b/2)**2);
+    const K2=1+beta*(1-d)+n2;          // H2 1単位あたりの第2期価値
+    const n1=clamp01((beta*K2*b/2)**2);
+    const n3=0;
+    const H1=1, H2=H1*((1-d)+b*Math.sqrt(n1)), H3=H2*((1-d)+b*Math.sqrt(n2));
+    const y1=H1*(1-n1), y2=H2*(1-n2), y3=H3*(1-n3);
+    const W=y1+beta*y2+beta*beta*y3;
+    return {n1,n2,n3,K2,H:[H1,H2,H3],y:[y1,y2,y3],W};
+  }
+
+  function setupCanvas(cv){
+    cv.width=cv.clientWidth*dpr; cv.height=cv.clientHeight*dpr;
+    const ctx=cv.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {ctx,W:cv.clientWidth,H:cv.clientHeight};
+  }
+
+  function drawBars(s){
+    const {ctx,W,H}=setupCanvas(cvBars);
+    ctx.clearRect(0,0,W,H);
+    const padL=44,padR=18,padT=14,padB=40;
+    const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
+    const ymax=1;
+    const yOf=v=>y0-(y0-y1)*(v/ymax);
+    // 軸＋目盛
+    ctx.strokeStyle="#94a3b8"; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(x0,y1); ctx.lineTo(x0,y0); ctx.lineTo(x1,y0); ctx.stroke();
+    ctx.strokeStyle="#eceae3"; ctx.lineWidth=1;
+    ctx.fillStyle="#6b7280"; ctx.font="11px 'JetBrains Mono', monospace"; ctx.textAlign="right";
+    [0,0.25,0.5,0.75,1].forEach(g=>{
+      ctx.strokeStyle="#eceae3"; ctx.beginPath(); ctx.moveTo(x0,yOf(g)); ctx.lineTo(x1,yOf(g)); ctx.stroke();
+      ctx.fillStyle="#6b7280"; ctx.fillText(g.toFixed(2), x0-6, yOf(g)+4);
+    });
+    // バー
+    const vals=[s.n1,s.n2,s.n3], labs=["n₁（若年）","n₂（中年）","n₃（終盤）"];
+    const slotW=(x1-x0)/3, bw=Math.min(86, slotW*0.5);
+    vals.forEach((v,i)=>{
+      const cx=x0+slotW*(i+0.5);
+      const bx=cx-bw/2, by=yOf(v), bh=y0-by;
+      // 労働分（薄いグレー）を上に重ねて全体=1を示す
+      ctx.fillStyle="#eef2f5"; ctx.fillRect(bx, y1, bw, y0-y1);
+      ctx.fillStyle=i===0?"#0e7490":(i===1?"#0e7490":"#cbd5e1");
+      ctx.globalAlpha=i===2?0.6:1;
+      ctx.fillRect(bx, by, bw, Math.max(0,bh));
+      ctx.globalAlpha=1;
+      // 値ラベル
+      ctx.fillStyle="#1f2937"; ctx.font="12px 'JetBrains Mono', monospace"; ctx.textAlign="center";
+      ctx.fillText(v.toFixed(3), cx, Math.min(by-6, y0-6));
+      // 軸ラベル
+      ctx.fillStyle="#4b5563"; ctx.font="12px 'Noto Sans JP', sans-serif";
+      ctx.fillText(labs[i], cx, y0+18);
+    });
+    // 矢印（逓減）
+    ctx.strokeStyle="#b45309"; ctx.lineWidth=1.6; ctx.setLineDash([4,3]);
+    const ax0=x0+slotW*0.5, ay0=yOf(s.n1)-18, ax1=x0+slotW*1.5, ay1=yOf(s.n2)-18;
+    ctx.beginPath(); ctx.moveTo(ax0,ay0); ctx.lineTo(ax1,ay1); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawPath(s){
+    const {ctx,W,H}=setupCanvas(cvPath);
+    ctx.clearRect(0,0,W,H);
+    const padL=44,padR=18,padT=14,padB=40;
+    const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
+    const ymax=Math.max(1, Math.max(...s.H), Math.max(...s.y))*1.12;
+    const xOf=t=>x0+(x1-x0)*((t-1)/2); // t=1,2,3
+    const yOf=v=>y0-(y0-y1)*(v/ymax);
+    // グリッド＋軸
+    ctx.strokeStyle="#eceae3"; ctx.lineWidth=1;
+    for(let g=0; g<=ymax; g+=0.5){ ctx.beginPath(); ctx.moveTo(x0,yOf(g)); ctx.lineTo(x1,yOf(g)); ctx.stroke(); }
+    ctx.strokeStyle="#94a3b8"; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(x0,y1); ctx.lineTo(x0,y0); ctx.lineTo(x1,y0); ctx.stroke();
+    ctx.fillStyle="#6b7280"; ctx.font="11px 'JetBrains Mono', monospace"; ctx.textAlign="right";
+    for(let g=0; g<=ymax; g+=0.5){ ctx.fillText(g.toFixed(1), x0-6, yOf(g)+4); }
+    ctx.textAlign="center"; ctx.fillStyle="#4b5563"; ctx.font="12px 'Noto Sans JP', sans-serif";
+    ["第1期","第2期","第3期"].forEach((lab,i)=> ctx.fillText(lab, xOf(i+1), y0+18));
+    // H_t 線
+    function line(arr,color,wid){
+      ctx.strokeStyle=color; ctx.lineWidth=wid; ctx.beginPath();
+      arr.forEach((v,i)=>{ const X=xOf(i+1),Y=yOf(v); i===0?ctx.moveTo(X,Y):ctx.lineTo(X,Y); });
+      ctx.stroke();
+      arr.forEach((v,i)=>{ const X=xOf(i+1),Y=yOf(v);
+        ctx.fillStyle=color; ctx.beginPath(); ctx.arc(X,Y,4.5,0,7); ctx.fill();
+        ctx.strokeStyle="#fff"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(X,Y,4.5,0,7); ctx.stroke();
+      });
+    }
+    line(s.H,"#0e7490",2.6);
+    line(s.y,"#b45309",2.6);
+  }
+
+  function draw(){
+    const b=+sB.value, d=+sD.value, beta=+sBe.value;
+    rB.textContent=b.toFixed(2); rD.textContent=d.toFixed(2); rBe.textContent=beta.toFixed(2);
+    const s=solve(b,d,beta);
+    oN1.textContent=s.n1.toFixed(3); oN2.textContent=s.n2.toFixed(3);
+    oW.textContent=s.W.toFixed(3);
+    oH.textContent=s.H.map(x=>x.toFixed(3)).join(",  ");
+    oY.textContent=s.y.map(x=>x.toFixed(3)).join(",  ");
+    // 判定文
+    if(s.n1>=0.999){
+      verdict.className="verdict warn";
+      verdict.innerHTML=`学習効率が高く、若年期は時間を<strong>ほぼ全部投資</strong>（n₁ が上限1に貼り付く端点）。それでも n₁ &gt; n₂ &gt; n₃=0 の逓減は保たれる。`;
+    }else{
+      verdict.className="verdict";
+      verdict.innerHTML=`最適経路は <span class="ok">n₁ &gt; n₂ &gt; n₃ = 0</span>（${s.n1.toFixed(3)} &gt; ${s.n2.toFixed(3)} &gt; 0）。<strong>若年期ほど多く投資</strong>し、終盤は投資をやめて蓄積を使い切る。`;
+    }
+    drawBars(s); drawPath(s);
+  }
+
+  [sB,sD,sBe].forEach(el=>el.addEventListener("input",draw));
+  window.addEventListener("resize",draw);
+  setTimeout(draw,60);
+})();
+</script>
+</body>
+</html>

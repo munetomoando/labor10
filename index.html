@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新入社員の教育訓練 ― 技能形成・ホールドアップ・繰り返しゲーム 丸わかり | 労働経済論 第10回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-skill  { background: var(--accent-2); }
+.step-badge.s-type   { background: var(--accent-3); }
+.step-badge.s-invest { background: var(--accent-2); }
+.step-badge.s-holdup { background: var(--accent-3); }
+.step-badge.s-solve  { background: var(--accent-2); }
+.step-badge.s-repeat { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 240px; background: #fff; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.controls.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.controls.grid2 .control { min-width: 0; }
+@media (max-width: 620px) { .controls.grid2 { grid-template-columns: 1fr; } }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+.readout-panel .v { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+
+.fill { display: inline-block; min-width: 90px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; }
+
+/* --- 第10回で追加した小要素（ゲーム理論の表・ボタン） --- */
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button.toggle {
+  font-family: inherit; font-size: 13px; font-weight: 700; color: var(--accent);
+  background: #fff; border: 1px solid #c7d2fe; border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: all .15s;
+}
+button.toggle:hover { background: #eef2ff; }
+button.toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+table.matrix td { font-family: "JetBrains Mono", monospace; font-size: 15px; height: 44px; position: relative; }
+table.matrix td.eq { background: var(--highlight); outline: 3px solid var(--accent-3); outline-offset: -3px; font-weight: 700; }
+table.matrix .brw { color: var(--accent-2); font-weight: 700; }
+table.matrix .brf { color: var(--accent-3); font-weight: 700; }
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第10回 補助教材</div>
+  <h1>新入社員の教育訓練 ― 技能形成・ホールドアップ・繰り返しゲーム 丸わかり</h1>
+  <div class="sub">私たちはどこで仕事を覚えるのか ― 企業の中での人的資本投資を、モデルとゲーム理論で読み解く</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">学校教育から企業内の教育訓練へ</div>
+  </a>
+  <a href="#skill">
+    <div class="num">01 / 技能形成</div>
+    <div class="ttl">職業訓練と技能形成・生産性</div>
+    <div class="desc">OJT/OFF-JT、年齢と生産性の逆U字</div>
+  </a>
+  <a href="#type">
+    <div class="num">02 / 技能の種類</div>
+    <div class="ttl">一般的・産業特殊的・企業特殊的</div>
+    <div class="desc">他社に持ち運べる技能とそうでない技能</div>
+  </a>
+  <a href="#invest">
+    <div class="num">03 / 投資モデル</div>
+    <div class="ttl">人材への投資と投資のタイミング</div>
+    <div class="desc">消費余暇モデル／Ben-Porathの三期間</div>
+  </a>
+  <a href="#holdup">
+    <div class="num">04 / ホールドアップ</div>
+    <div class="ttl">ホールドアップ問題</div>
+    <div class="desc">企業特殊的投資が行われないのはなぜか</div>
+  </a>
+  <a href="#solve">
+    <div class="num">05 / 解決</div>
+    <div class="ttl">ホールドアップ問題の解決</div>
+    <div class="desc">相対業績比較給・長期的関係</div>
+  </a>
+  <a href="#repeat">
+    <div class="num">06 / 繰り返しゲーム</div>
+    <div class="ttl">有限回・無限回の繰り返しゲーム</div>
+    <div class="desc">トリガー戦略と割引因子 δ の条件</div>
+  </a>
+  <a href="#summary">
+    <div class="num">07 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">長期的関係が協調を支える</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第9回では、<strong>学校教育</strong>を「投資」として捉えて損得と社会的な意味を考えた。今回（第10回）は、学校を出たあと、<strong>企業の中での教育訓練</strong>に主役を移す。私たちはどこで仕事を覚え、その技能は誰のものになり、企業と労働者はどんなときに安心して人材に投資できるのか。後半は<strong>ゲーム理論</strong>を道具として使う。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>教育には <span class="fill">消費</span> と <span class="fill">投資</span> の二つの側面がある。今回も「投資」として捉える。</li>
+      <li>人が大学に進学する理由に <span class="fill">人的資本の形成</span> という面と <span class="fill">シグナリング</span> がある。</li>
+      <li><span class="fill">人的資本</span> は一度限りではなく <span class="fill">長期</span> にわたって活用できる（ただし減耗もする）。</li>
+      <li>賃金上昇に与える教育のシグナリング効果は、多くても <span class="fill">2〜3割</span> 程度だと考えられている。</li>
+      <li>すでに支払って取り戻せない費用を <span class="fill">サンクコスト（埋没費用）</span> という。今回も重要なキーワード。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>教育には「学校で学ぶ」「公的な職業訓練で学ぶ」「企業内での <strong>OJT・OFF-JT</strong> で学ぶ」という複数の場がある。前回は<strong>学校</strong>を扱った。今回は、私たちが働き始めてから多くの技能を身につける場、すなわち<strong>企業の中</strong>に注目する。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>技能形成の場（学校・公的職業訓練・<strong>OJT/OFF-JT</strong>）を区別し、なぜ<strong>実務を通じた経験</strong>が重要なのかを説明できる</li>
+    <li><span class="gnum">G2</span>技能を<strong>一般的・産業特殊的・企業特殊的</strong>の三つに分類し、具体例を当てはめられる</li>
+    <li><span class="gnum">G3</span>企業と労働者が人的資本に投資するモデル（<strong>消費余暇モデル</strong>）と、投資の<strong>タイミング</strong>の考え方を理解する</li>
+    <li><span class="gnum">G4</span><strong>ホールドアップ問題</strong>とは何かを説明し、なぜ望ましい投資が行われないのかをゲームの均衡として示せる</li>
+    <li><span class="gnum">G5</span><strong>繰り返しゲームのトリガー戦略</strong>を使い、協調が成立するための<strong>割引因子 δ の条件</strong>を導ける</li>
+  </ol>
+</section>
+
+<!-- SKILL -->
+<section id="skill">
+  <h2 class="section-title"><span class="step-badge s-skill">技能形成</span>職業訓練と技能形成・生産性</h2>
+
+  <h3>私たちは、どこで仕事を覚えるのか</h3>
+  <div class="split3">
+    <div class="card">
+      <h4>学校で学ぶ</h4>
+      <p>基礎的な知識や理論を、体系的に学ぶ。</p>
+    </div>
+    <div class="card">
+      <h4>公的な職業訓練で学ぶ</h4>
+      <p>ハローワークの職業訓練など、公的な制度で技能を身につける。</p>
+    </div>
+    <div class="card">
+      <h4>企業の中で学ぶ</h4>
+      <p><strong>OJT</strong>（On the Job Training＝仕事をしながら）や <strong>OFF-JT</strong>（仕事を離れた研修）で学ぶ。</p>
+    </div>
+  </div>
+  <p>このうち、<strong>実際に仕事を通じて熟練していくこと（OJT）の効果は大きい</strong>。医師でも教師でも、生まれつきの才能や座学だけでなく、<strong>実務を通じた経験</strong>が重要なはずだ。</p>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">病院で手術を受けるなら、<strong>何歳くらいの医師</strong>が良いだろうか。逆に、学校や塾で教えてもらうなら、（どんな分野なら）何歳くらいの先生が良いだろうか。「経験で伸びる力」と「衰える力」の両方を意識して話し合ってみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・実務経験が効く仕事ほど、ある程度の年齢・経験を積んだ人が頼れる<br>
+          ・一方で、体力・最新知識・反応速度などは加齢で衰えうる<br>
+          ・「経験で蓄積する力」と「加齢で減耗する力」の<strong>合計</strong>で、最適な年齢が決まる（次の図につながる）
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <h3>企業はどれくらい教育訓練に投資しているのか</h3>
+  <p>厚生労働省の<strong>「能力開発基本調査」</strong>（毎年実施）から、企業の教育訓練の実態が読み取れる。最新の<strong>令和6年度調査</strong>では、次のような姿が見える。</p>
+  <div class="kv-grid">
+    <div class="kv"><div class="big">49.4%</div><div class="lbl">OFF-JTに費用を支出した企業の割合（令和6年度）</div></div>
+    <div class="kv"><div class="big">27.2%</div><div class="lbl">自己啓発支援に費用を支出した企業の割合</div></div>
+    <div class="kv"><div class="big">約 1.5 万円</div><div class="lbl">OFF-JT費用・労働者一人当たり平均額</div></div>
+    <div class="kv"><div class="big">約 0.4 万円</div><div class="lbl">自己啓発支援費用・労働者一人当たり平均額</div></div>
+  </div>
+  <p>OFF-JTに費用を支出する企業の割合は、長く<strong>5割前後</strong>で推移している（コロナ禍で一時低下し、近年やや回復）。金額で見ると、企業が直接お金をかける<strong>OFF-JTや自己啓発支援は限定的</strong>で、多くの技能形成が日々の仕事の中（＝<strong>OJT</strong>）で行われていることがうかがえる。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg">
+      <!-- axes -->
+      <line x1="56" y1="24" x2="56" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+      <line x1="56" y1="180" x2="596" y2="180" stroke="#4b5563" stroke-width="1.3"/>
+      <text x="48" y="40" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">60</text>
+      <text x="48" y="105" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">30</text>
+      <text x="48" y="183" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">0</text>
+      <text x="30" y="100" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90 30 100)">(%)</text>
+      <!-- gridline at 50% region -->
+      <line x1="56" y1="92" x2="596" y2="92" stroke="#eceae3" stroke-width="1"/>
+      <!-- OFF-JT line (teal): ~57.8→50→52→46→49.4 -->
+      <polyline fill="none" stroke="#0e7490" stroke-width="2.6"
+        points="80,81 150,93 230,87 320,90 400,88 470,113 540,109 588,92"/>
+      <circle cx="80" cy="81" r="3.5" fill="#0e7490"/>
+      <circle cx="588" cy="92" r="4.5" fill="#0e7490" stroke="#fff" stroke-width="1.6"/>
+      <text x="84" y="74" font-size="10.5" fill="#0e7490" font-family="JetBrains Mono, monospace">57.8</text>
+      <text x="588" y="84" font-size="10.5" fill="#0e7490" text-anchor="end" font-family="JetBrains Mono, monospace">49.4</text>
+      <!-- 自己啓発支援 line (amber): ~25→27 -->
+      <polyline fill="none" stroke="#b45309" stroke-width="2.6"
+        points="80,127 150,124 230,123 320,123 400,121 470,128 540,127 588,123"/>
+      <circle cx="588" cy="123" r="4.5" fill="#b45309" stroke="#fff" stroke-width="1.6"/>
+      <text x="588" y="138" font-size="10.5" fill="#b45309" text-anchor="end" font-family="JetBrains Mono, monospace">27.2</text>
+      <!-- x labels -->
+      <text x="80" y="198" font-size="10.5" fill="#6b7280" text-anchor="middle">平成20</text>
+      <text x="588" y="198" font-size="10.5" fill="#6b7280" text-anchor="middle">令和6</text>
+      <text x="326" y="214" font-size="11" fill="#374151" text-anchor="middle">（年度調査）</text>
+      <!-- legend -->
+      <rect x="360" y="30" width="14" height="3" fill="#0e7490"/>
+      <text x="380" y="35" font-size="10.5" fill="#374151">OFF-JTに費用支出した企業割合</text>
+      <rect x="360" y="46" width="14" height="3" fill="#b45309"/>
+      <text x="380" y="51" font-size="10.5" fill="#374151">自己啓発支援に費用支出した企業割合</text>
+    </svg>
+    <div class="caption">OFF-JTに費用を支出する企業はおおむね<strong>5割前後</strong>、自己啓発支援は<strong>2〜3割</strong>で推移。出所：厚生労働省「能力開発基本調査」（令和6年度調査の値を含む）。図は推移の概形を示す模式図。</div>
+  </div>
+
+  <p>同じ調査の「最も重要と考える能力・スキル」では、正社員について<strong>「チームワーク・協調性・周囲との協働力」</strong>が最上位に挙がる。一方で、個人調査の<strong>「自己啓発を行う上での問題点」</strong>では<strong>「仕事が忙しくて時間がない」</strong>が最大の障害として挙げられている。「学びたいが時間がない」という状況は、後半のモデルで<strong>時間という制約</strong>として表現される。</p>
+
+  <h3>労働生産性は年齢とともにどう変わるか</h3>
+  <p>OJTやOFF-JTによって技能が蓄積されると生産性が上がる。一方、加齢によって生産性が下がる効果もある。この<strong>二つの効果の合計</strong>として、労働者の生産性は<strong>40歳代を頂点とした逆U字型</strong>を描くと推計されている。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- axes -->
+      <line x1="56" y1="20" x2="56" y2="195" stroke="#4b5563" stroke-width="1.3"/>
+      <line x1="56" y1="195" x2="596" y2="195" stroke="#4b5563" stroke-width="1.3"/>
+      <text x="48" y="40" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">2.0</text>
+      <text x="48" y="118" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">1.0</text>
+      <text x="48" y="198" font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">0</text>
+      <text x="30" y="105" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90 30 105)">生産性指数</text>
+      <line x1="56" y1="118" x2="596" y2="118" stroke="#eceae3" stroke-width="1"/>
+      <!-- bars: 18-24=1.0, 25-29=1.1, 30-34=1.05, 35-39=1.2, 40-44=1.95, 45-49=2.05, 50-54=1.45, 55-59=1.85, 60-64=1.2, 65+=1.25 -->
+      <g fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8">
+        <rect x="68"  y="118" width="40" height="77"/>
+        <rect x="120" y="110" width="40" height="85"/>
+        <rect x="172" y="114" width="40" height="81"/>
+        <rect x="224" y="103" width="40" height="92"/>
+        <rect x="276" y="44"  width="40" height="151"/>
+        <rect x="328" y="36"  width="40" height="159"/>
+        <rect x="380" y="83"  width="40" height="112"/>
+        <rect x="432" y="52"  width="40" height="143"/>
+        <rect x="484" y="103" width="40" height="92"/>
+        <rect x="536" y="99"  width="40" height="96"/>
+      </g>
+      <!-- 逆U近似曲線（2次ベジエ） -->
+      <path d="M 88 150 Q 322 -10 556 150" fill="none" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- x labels -->
+      <g font-size="9" fill="#6b7280" text-anchor="middle" font-family="Noto Sans JP, sans-serif">
+        <text x="88"  y="210">18-24</text>
+        <text x="140" y="210">25-29</text>
+        <text x="192" y="210">30-34</text>
+        <text x="244" y="210">35-39</text>
+        <text x="296" y="210">40-44</text>
+        <text x="348" y="210">45-49</text>
+        <text x="400" y="210">50-54</text>
+        <text x="452" y="210">55-59</text>
+        <text x="504" y="210">60-64</text>
+        <text x="556" y="210">65-</text>
+      </g>
+      <text x="326" y="232" font-size="11" fill="#374151" text-anchor="middle">年齢区分（歳）</text>
+    </svg>
+    <div class="caption">年齢区分でみた労働生産性指数（18〜24歳を1に基準化）。40歳代を頂点とした<strong>逆U字型</strong>。出典：神野真敏（2009）「年齢区分でみた労働生産性の推計」NIRA研究報告書をもとにした模式図。</div>
+  </div>
+  <p>つまり、若いうちに集中的に技能を蓄積し、その後は蓄積した人的資本を活かしながらも徐々に減耗していく――この姿は、後で見る<strong>投資のタイミング</strong>のモデルともよく整合する。</p>
+</section>
+
+<!-- TYPE -->
+<section id="type">
+  <h2 class="section-title"><span class="step-badge s-type">技能の種類</span>仕事で用いる技能の三分類</h2>
+
+  <p>同じ「技能」でも、<strong>どこまで持ち運べるか</strong>によって性質が大きく異なる。これは今回の後半（誰が投資すべきか、ホールドアップ問題）を理解するうえで決定的に重要だ。</p>
+
+  <div class="split3">
+    <div class="card">
+      <h4>一般的技能</h4>
+      <p><strong>＝他のどの会社にも持っていける</strong>。<br>例：英語、WordやExcelなどの汎用スキル、簿記。</p>
+    </div>
+    <div class="card">
+      <h4>産業特殊的技能</h4>
+      <p><strong>＝同業他社なら使える</strong>。<br>例：業界特有の知識や資格、専門商習慣。</p>
+    </div>
+    <div class="card">
+      <h4>企業特殊的技能</h4>
+      <p><strong>＝その会社でしか使えない</strong>。<br>例：その企業内の人間関係、独自の仕事の進め方・社内システム。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">ここがポイント</span>
+    <p>誰がその技能に投資すべきか、という問いの答えは技能の種類で変わる。<strong>一般的技能</strong>は他社でも価値を持つので、労働者本人が投資しても回収しやすい（＝労働者が費用負担しやすい）。一方<strong>企業特殊的技能</strong>は他社で使えないため、投資した側が「裏切られる」と回収できなくなる――これが後半の<strong>ホールドアップ問題</strong>の核心になる。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">あなたが<strong>いま投資している技能</strong>（大学での勉強・アルバイト・資格など）を一つ挙げ、それが一般的・産業特殊的・企業特殊的のどれに近いか分類してみよう。「持ち運べる技能」を増やすには、何をすればよいだろうか。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・語学・データ分析・会計などは<strong>一般的技能</strong>に近く、転職市場で評価されやすい<br>
+          ・特定企業の社内ルールに詳しいだけだと、その会社を離れると価値が下がる<br>
+          ・キャリアの初期ほど、持ち運べる一般的技能への投資が「保険」として効くことが多い
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- INVEST -->
+<section id="invest">
+  <h2 class="section-title"><span class="step-badge s-invest">投資モデル</span>人材への投資と投資のタイミング</h2>
+
+  <h3>消費余暇モデルで考える</h3>
+  <p>企業と労働者の<strong>双方</strong>が人的資本に投資する状況を、簡単なモデルで考える。ここでは<strong>消費余暇モデル</strong>を使い、労働時間と余暇時間をそれぞれ <strong>1</strong>（8時間に相当）とする。</p>
+
+  <div class="callout">
+    <ul>
+      <li>$a$：生産性の係数（教育・自己啓発がどれだけ生産性に効くか）</li>
+      <li>$e$：企業が教育に割り振る労働時間（$0\le e\le 1$）。残り $1-e$ が実際の労働。</li>
+      <li>$s$：労働者が自己啓発に使う余暇時間（$0\le s\le 1$）。残り $1-s$ が消費にあてる余暇。</li>
+    </ul>
+  </div>
+
+  <div class="math-block">
+  $$\text{生産性} = (1+aes)(1-e)$$
+  </div>
+  <p>生み出した収入を<strong>労使で折半</strong>する（労働分配率50%）。すると、それぞれの取り分・効用は次のようになる。</p>
+  <div class="math-block">
+  $$\text{企業の利益} = \frac{(1+aes)(1-e)}{2}, \qquad
+    \text{労働者の効用} = \frac{(1+aes)(1-e)}{2}\,(1-s)$$
+  </div>
+  <p>教育 $e$ と自己啓発 $s$ は<strong>掛け算（$aes$）で効く＝補完的</strong>な点に注目しよう。片方だけ増やしても効果は限定的で、両方そろってはじめて生産性が大きく伸びる。一方、$e$ を増やすと実際の労働 $1-e$ が減り、$s$ を増やすと消費にあてる余暇 $1-s$ が減るという<strong>トレードオフ</strong>もある。</p>
+
+  <h3>誰が先に決めるか ― 順番が結果を変える</h3>
+  <p>典型的には、<strong>企業が先に投資水準 $e$ を決め</strong>、それを見て<strong>労働者が自己啓発 $s$ を決める</strong>。労働者は自分の効用を最大にする $s$ を選ぶ。下の計算機で、係数 $a$ と企業の投資 $e$ を動かしたとき、労働者にとって最適な $s$ がどう変わるかを見てみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title" id="gt-leisure">労働者の効用 U(s) と最適な自己啓発 s*</div>
+    <canvas id="canvas-leisure"></canvas>
+    <div class="controls grid2">
+      <div class="control">
+        <label>生産性の係数 $a$ <span class="readout" id="r-a">3.0</span></label>
+        <input type="range" id="s-a" min="0" max="12" step="0.1" value="3">
+      </div>
+      <div class="control">
+        <label>企業の教育投資 $e$ <span class="readout" id="r-e">0.50</span></label>
+        <input type="range" id="s-e" min="0" max="0.9" step="0.01" value="0.5">
+      </div>
+      <div class="control" id="ctrl-s">
+        <label>労働者の自己啓発 $s$ <span class="readout" id="r-s">0.30</span></label>
+        <input type="range" id="s-s" min="0" max="0.95" step="0.01" value="0.3">
+      </div>
+    </div>
+    <div style="margin:4px 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="toggle" id="btn-auto">労働者の最適反応を自動設定：オフ</button>
+      <span style="font-size:12.5px;color:var(--muted);line-height:1.55;">オンにすると<strong>企業視点</strong>：あなたが $e$ を動かすと、労働者は最適な $s^{*}$ を自動で選び、利益が最大になる $e^{*}$ を探せます。オフにすると、$s$ は<strong>労働者自身</strong>が自由に設定します。</span>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">生産性：</span><span class="v" id="o-prod">—</span></span>
+      <span class="item"><span class="k">企業の利益：</span><span class="v" id="o-firm">—</span></span>
+      <span class="item"><span class="k">労働者の効用：</span><span class="v" id="o-util">—</span></span>
+      <span class="item"><span class="k">労働者の最適 s*：</span><span class="v" id="o-sstar">—</span></span>
+      <span class="item"><span class="k">企業の最適 e*：</span><span class="v" id="o-estar">—</span></span>
+    </div>
+    <div class="verdict" id="v-leisure">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">数学のたねあかし</span>
+    <p>$e$ を所与として、労働者は $U(s)=\dfrac{1-e}{2}\,(1+aes)(1-s)$ を $s$ について最大化する。$(1+aes)(1-s)$ を微分して $0$ とおくと $ae(1-s)-(1+aes)=0$、整理して <strong>$s^{*}=\dfrac{ae-1}{2ae}$</strong>（ただし $ae\le 1$ のときは $s^{*}=0$）。$ae$ が大きいほど、つまり<strong>企業の教育投資 $e$ が大きいほど、労働者の自己啓発 $s^{*}$ も増える</strong>。教育と自己啓発が補完的であることの帰結だ。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">計算機で $a$ を大きくしていくと、労働者の最適な自己啓発 $s^{*}$ はどう変化するか。読み取った傾向を書き、「教育 $e$ と自己啓発 $s$ が補完的である」とはどういうことかを自分の言葉で説明しよう。</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="a を大きくすると s* は …（増える／減る）。&#10;補完的とは：企業が教育に投資するほど、労働者も …"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+
+  <h3>人的資本への投資はいつ行われるか ― 三期間モデル</h3>
+  <p>技能蓄積は<strong>若いうちほど盛んに行われ、徐々に低下していく</strong>。これを単純化して、人生を三段階に分けて考える（Ben-Porathの考え方）。</p>
+  <div class="card">
+    <ul>
+      <li>人生を <strong>第1期（16〜30歳）・第2期（31〜45歳）・第3期（46〜60歳）</strong> に分ける。</li>
+      <li>各期に使える時間のうち、一定割合 $n_t$ を<strong>将来のための人的資本投資</strong>に、残り $1-n_t$ を<strong>現在の労働</strong>に使う。</li>
+      <li>蓄積した人的資本は次期以降の生産性を高めるが、時間を通じて<strong>減耗</strong>する。</li>
+    </ul>
+  </div>
+  <p>後ろから考えると、結論はきれいに出る。</p>
+  <div class="split3">
+    <div class="card">
+      <h4>第3期（最後）</h4>
+      <p>もう将来がないので、<strong>投資はせず</strong>すべての時間を労働に使う。$n_3=0$。</p>
+    </div>
+    <div class="card">
+      <h4>第2期</h4>
+      <p>次期（最終期）のことを考え、時間の<strong>一定割合</strong>を人的資本投資に使う。</p>
+    </div>
+    <div class="card">
+      <h4>第1期（最初）</h4>
+      <p>残り2期で投資を回収できるので、<strong>より多くの割合</strong>を人的資本投資に使う。</p>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p>つまり投資割合は $n_1 > n_2 > n_3=0$。<strong>若いうちほど投資に時間を割く</strong>のが合理的だ。これは前の節で見た「生産性が40歳代を頂点とする逆U字型」とも整合する。回収できる期間が長い若年期に投資が集中し、その成果で中年期の生産性が高まり、終盤は投資をやめて減耗していく。</p>
+  </div>
+  <div class="callout intro">
+    <p><strong>インタラクティブ補助教材：</strong>この三期間モデルを具体的な関数形（収穫逓減 $H_{t+1}=H_t[(1-d)+b\sqrt{n_t}]$、所得 $y_t=H_t(1-n_t)$）で定式化し、後ろ向き帰納法で内点解 $n_1>n_2>n_3=0$ を導く計算機を用意した。$b$（学習効率）・$d$（減耗率）・$\beta$（割引因子）を動かして、投資経路と人的資本・所得の生涯プロファイルを確かめられる。<br>→ <a class="inline-link" href="20260624三期間人的資本投資モデル.html" target="_blank" rel="noopener"><strong>「人的資本投資のタイミング ― 三期間モデル」を開く</strong></a></p>
+  </div>
+</section>
+
+<!-- HOLDUP -->
+<section id="holdup">
+  <h2 class="section-title"><span class="step-badge s-holdup">ホールドアップ</span>ホールドアップ問題</h2>
+
+  <h3>企業特殊的な投資をためらう理由</h3>
+  <p>労働者が<strong>企業特殊的な投資</strong>（その会社でしか使えない技能の習得）を行う場合を考える。投資をしても、<strong>事後的に会社側が裏切るかもしれない</strong>。労働者にとって、すでに投資した費用は取り戻せない<strong>サンクコスト（埋没費用）</strong>だ。</p>
+  <div class="callout step2">
+    <p>このことを<strong>予期する</strong>労働者は、はじめから企業特殊的な投資を<strong>行わない</strong>可能性がある。双方にとって本当は望ましい投資が、「裏切られるかもしれない」という不安のために実現しない――これを <strong>ホールドアップ問題（hold-up problem）</strong> という。</p>
+  </div>
+
+  <h3>ゲームとして書いてみる</h3>
+  <p>状況を 2×2 のゲームにする。<strong>労働者</strong>は企業特殊的投資をする協調的な $C$（Cooperation）か、サボる $D$（Defection）かを選ぶ。<strong>企業</strong>は高賃金を払う $H$ か、低賃金 $L$ かを選ぶ。</p>
+  <ul>
+    <li>労働者が $C$ のときは成果が <strong>10</strong>、$D$ だとゼロ。</li>
+    <li>労働者が $C$ を選ぶと <strong>2</strong> の費用、$D$ ならゼロ。</li>
+    <li>企業の賃金支払いは $H=6$ か $L=0$。</li>
+  </ul>
+  <p>各マスの利得は <strong>（労働者, 企業）</strong> の順。たとえば $(C,H)$ なら、労働者は賃金6 − 費用2 = <strong>4</strong>、企業は成果10 − 賃金6 = <strong>4</strong>。</p>
+
+  <table class="matrix" id="game-matrix">
+    <thead>
+      <tr><th>労働者＼企業</th><th>H（高賃金）</th><th>L（低賃金）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="lead">C（投資する）</td><td id="m-CH">4, 4</td><td id="m-CL">-2, 10</td></tr>
+      <tr><td class="lead">D（サボる）</td><td id="m-DH">6, -6</td><td id="m-DL">0, 0</td></tr>
+    </tbody>
+  </table>
+  <div class="btnrow">
+    <button class="toggle" id="btn-br">最適反応を表示</button>
+    <button class="toggle" id="btn-nash">ナッシュ均衡を表示</button>
+  </div>
+  <div class="verdict" id="v-game">ボタンを押すと、各プレイヤーの最適反応（<span style="color:var(--accent-2);font-weight:700">労働者＝青</span>／<span style="color:var(--accent-3);font-weight:700">企業＝アンバー</span>）とナッシュ均衡が表示されます。</div>
+
+  <div class="note">
+    <span class="tag">読み解き</span>
+    <p>労働者は、企業が $H$ でも $L$ でも $D$（サボる）が得（$6>4$、$0>-2$）。企業は、労働者が $C$ でも $D$ でも $L$（低賃金）が得（$10>4$、$0>-6$）。よって唯一のナッシュ均衡は <strong>$(D, L)=(0,0)$</strong>。本当は $(C,H)=(4,4)$ という<strong>両者にとって望ましい結果</strong>があるのに、それが実現しない。典型的な<strong>囚人のジレンマ</strong>の構造だ。</p>
+  </div>
+
+  <h3>先に動いても結論は変わらない（手番のあるゲーム）</h3>
+  <p>「どちらかが先に動けば解決するのでは？」と思うかもしれない。展開型ゲームにして<strong>部分ゲーム完全均衡</strong>を後ろ向き帰納で求めても、残念ながら結論は同じだ。利得はどちらの図も <strong>（労働者, 企業）</strong> の順で統一して示す。</p>
+
+  <div class="split">
+    <div class="static-graph">
+      <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+        <text x="160" y="18" font-size="12" fill="#374151" text-anchor="middle" font-weight="700">労働者が先に動く</text>
+        <!-- root -->
+        <circle cx="40" cy="115" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="40" y="138" font-size="11" fill="#374151" text-anchor="middle">労</text>
+        <!-- branches to firm nodes -->
+        <line x1="45" y1="112" x2="150" y2="60" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="92" y="78" font-size="11" fill="#0e7490" font-weight="700">C</text>
+        <line x1="45" y1="118" x2="150" y2="170" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="92" y="156" font-size="11" fill="#0e7490" font-weight="700">D</text>
+        <!-- firm node 1 -->
+        <circle cx="150" cy="60" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="150" y="50" font-size="11" fill="#374151" text-anchor="middle">企</text>
+        <line x1="155" y1="57" x2="250" y2="40" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="200" y="40" font-size="10.5" fill="#374151">H</text>
+        <line x1="155" y1="63" x2="250" y2="82" stroke="#b45309" stroke-width="2.2"/>
+        <text x="200" y="82" font-size="10.5" fill="#b45309" font-weight="700">L</text>
+        <text x="256" y="44" font-size="10.5" fill="#374151" font-family="JetBrains Mono, monospace">(4, 4)</text>
+        <text x="256" y="86" font-size="10.5" fill="#b45309" font-family="JetBrains Mono, monospace" font-weight="700">(-2, 10)</text>
+        <!-- firm node 2 -->
+        <circle cx="150" cy="170" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="150" y="160" font-size="11" fill="#374151" text-anchor="middle">企</text>
+        <line x1="155" y1="167" x2="250" y2="150" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="200" y="150" font-size="10.5" fill="#374151">H</text>
+        <line x1="155" y1="173" x2="250" y2="192" stroke="#b45309" stroke-width="2.2"/>
+        <text x="200" y="192" font-size="10.5" fill="#b45309" font-weight="700">L</text>
+        <text x="256" y="154" font-size="10.5" fill="#374151" font-family="JetBrains Mono, monospace">(6, -6)</text>
+        <text x="256" y="196" font-size="10.5" fill="#b45309" font-family="JetBrains Mono, monospace" font-weight="700">(0, 0)</text>
+      </svg>
+      <div class="caption">企業はどの節点でも $L$ を選ぶ。それを読んだ労働者は $C(-2)$ より $D(0)$ を選ぶ。SPE は <strong>(D, L)=(0,0)</strong>。</div>
+    </div>
+    <div class="static-graph">
+      <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+        <text x="160" y="18" font-size="12" fill="#374151" text-anchor="middle" font-weight="700">企業が先に動く</text>
+        <circle cx="40" cy="115" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="40" y="138" font-size="11" fill="#374151" text-anchor="middle">企</text>
+        <line x1="45" y1="112" x2="150" y2="60" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="92" y="78" font-size="11" fill="#b45309" font-weight="700">H</text>
+        <line x1="45" y1="118" x2="150" y2="170" stroke="#b45309" stroke-width="2.2"/>
+        <text x="92" y="156" font-size="11" fill="#b45309" font-weight="700">L</text>
+        <circle cx="150" cy="60" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="150" y="50" font-size="11" fill="#374151" text-anchor="middle">労</text>
+        <line x1="155" y1="57" x2="250" y2="40" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="200" y="40" font-size="10.5" fill="#374151">C</text>
+        <line x1="155" y1="63" x2="250" y2="82" stroke="#0e7490" stroke-width="2.2"/>
+        <text x="200" y="82" font-size="10.5" fill="#0e7490" font-weight="700">D</text>
+        <text x="256" y="44" font-size="10.5" fill="#374151" font-family="JetBrains Mono, monospace">(4, 4)</text>
+        <text x="256" y="86" font-size="10.5" fill="#0e7490" font-family="JetBrains Mono, monospace" font-weight="700">(6, -6)</text>
+        <circle cx="150" cy="170" r="5" fill="#fff" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="150" y="160" font-size="11" fill="#374151" text-anchor="middle">労</text>
+        <line x1="155" y1="167" x2="250" y2="150" stroke="#4b5563" stroke-width="1.4"/>
+        <text x="200" y="150" font-size="10.5" fill="#374151">C</text>
+        <line x1="155" y1="173" x2="250" y2="192" stroke="#0e7490" stroke-width="2.2"/>
+        <text x="200" y="192" font-size="10.5" fill="#0e7490" font-weight="700">D</text>
+        <text x="256" y="154" font-size="10.5" fill="#374151" font-family="JetBrains Mono, monospace">(-2, 10)</text>
+        <text x="256" y="196" font-size="10.5" fill="#0e7490" font-family="JetBrains Mono, monospace" font-weight="700">(0, 0)</text>
+      </svg>
+      <div class="caption">労働者はどの節点でも $D$ を選ぶ。それを読んだ企業は $H(-6)$ より $L(0)$ を選ぶ。SPE は <strong>(D, L)=(0,0)</strong>。</div>
+    </div>
+  </div>
+  <p>どちらが先に動いても、結局 <strong>(D, L)</strong> に落ち着き、<strong>双方にとって望ましい、労働者による投資が行われない</strong>。一回限りの関係では、ホールドアップ問題は解決しないのだ。</p>
+</section>
+
+<!-- SOLVE -->
+<section id="solve">
+  <h2 class="section-title"><span class="step-badge s-solve">解決</span>ホールドアップ問題の解決</h2>
+
+  <p>では、努力（投資）の有無を裁判所に立証できず、契約に書けない状況で、どうすれば労働者は安心して投資できるのか。前回までの講義もふまえ、いくつかの工夫がある。</p>
+
+  <h3>(1) 成果に基づく賃金 ― 相対業績比較給</h3>
+  <p>以前の講義では、努力の有無は立証できなくても<strong>成果に基づいて賃金を払える</strong>ケースを扱った（参加制約とインセンティブ制約を満たす契約、成功と失敗で大きな賃金差をつけて努力を引き出す）。これを応用するのが<strong>相対業績比較給</strong>だ。</p>
+  <div class="card">
+    <ul>
+      <li>二人の労働者がいるとき、<strong>高い結果を出した人に高賃金を払う</strong>ことを事前に約束する。</li>
+      <li>企業特殊的投資の有無そのものは立証できなくても、<strong>「どちらか一方に高賃金を払ったか否か」は立証できる</strong>。</li>
+      <li>具体例：トップ営業職へのボーナス、<strong>昇進競争</strong>（次回のテーマ）。</li>
+    </ul>
+  </div>
+
+  <h3>(2) 長期的関係を築く</h3>
+  <p>労働者の技能が<strong>一般的</strong>なら、企業は毎日でも市場から調達できる。しかし技能が<strong>企業特殊的</strong>であれば、同じ労使が<strong>安定的に働き続けること</strong>にメリットがある。そこで<strong>長期的関係</strong>がカギになる。</p>
+  <div class="callout">
+    <p>一回限りなら裏切りが得でも、<strong>繰り返しゲーム</strong>として考えれば話は変わる。双方が十分に<strong>我慢強ければ</strong>（将来を重視すれば）、「協調を続け、裏切られたら罰する」という戦略によって<strong>協調行動を実現できる</strong>。次の節で、これを数式で確かめる。</p>
+  </div>
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 3</span>
+      <span class="discuss-time">目安：4 分</span>
+    </div>
+    <div class="discuss-q">日本の大企業に見られる「長期雇用」「新卒一括採用」「社内での配置転換による育成」は、ホールドアップ問題の解決という観点からどう説明できるだろうか。逆に、転職が当たり前の働き方では何が起きやすいか。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          ・長期雇用は「関係が続く」期待を生み、企業特殊的投資への安心材料になる<br>
+          ・関係が短いと分かっていると、双方とも企業特殊的投資を控えがちになる<br>
+          ・一般的技能への投資（持ち運べるスキル）は、関係が短くても回収しやすい
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- REPEAT -->
+<section id="repeat">
+  <h2 class="section-title"><span class="step-badge s-repeat">繰り返しゲーム</span>有限回・無限回の繰り返しゲーム</h2>
+
+  <p>同じホールドアップのゲーム（一回限りの均衡は $(D,L)$）を、<strong>繰り返す</strong>とどうなるか。鍵は「いつ終わるか」だ。</p>
+
+  <table class="matrix" style="max-width:420px;">
+    <thead><tr><th>労働者＼企業</th><th>H</th><th>L</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">C</td><td>4, 4</td><td>-2, 10</td></tr>
+      <tr><td class="lead">D</td><td>6, -6</td><td>0, 0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>有限回（例：2回）― 協調は実現しない</h3>
+  <p>終わりが決まっている繰り返しは、<strong>後ろから遡って（バックワード・インダクション）</strong>考える。</p>
+  <div class="callout step2">
+    <ul>
+      <li><strong>最終回</strong>：もう次がないので協調するメリットがなく、$(D,L)$ が選ばれる。</li>
+      <li><strong>その一つ前</strong>：次の回（最終回）はどうせ協調しないので、「今回協力すれば次も協力するが、裏切ったら次に報復する」という戦略が<strong>とれない</strong>。よって初回も協力できない。</li>
+    </ul>
+    <p>結論：<strong>長期的関係であっても、いつ終わるかが明確な有限回繰り返しでは協調行動は実現しない。</strong></p>
+  </div>
+
+  <h3>無限回（または毎期一定確率で続く）― トリガー戦略</h3>
+  <p>「いつ終わるか分からない」関係では話が一変する。<strong>トリガー戦略</strong>を考える。</p>
+  <div class="card">
+    <p><strong>トリガー戦略：</strong>第1期は協調行動 $C$ と $H$ を選ぶ。第2期以降は、過去の行動の組が<strong>すべて $(C,H)$ であったとき</strong>は $C$ と $H$ を選び、そうでなければ（一度でも裏切りがあれば）以後ずっと $D$ と $L$ を選ぶ。</p>
+  </div>
+  <p>将来の利得は<strong>割引因子 $\delta\equiv\dfrac{1}{1+r}$</strong>（$r$ は割引率）で現在価値に換算する（過去に学習済み）。$\delta$ が1に近いほど将来を重視＝<strong>我慢強い</strong>。協調を続けた方が裏切るより（確実に）得になる条件を求めよう。</p>
+
+  <div class="math-block">
+  $$\underbrace{\frac{4}{1-\delta}}_{\text{協調を続ける}} \;\;\ge\;\; \underbrace{(\text{裏切りの一撃})}_{\text{以後は }(D,L)\text{ で }0}$$
+  </div>
+  <p>協調を続ければ毎期4が永遠に続くので現在価値は $\dfrac{4}{1-\delta}$。一方、裏切るとその回だけ大きな利得を得るが、以後は罰として $(D,L)=0$ が続く。</p>
+  <div class="split">
+    <div class="card">
+      <h4>労働者の条件</h4>
+      <p>裏切りの一撃 ＝ $D$ で $6$。</p>
+      <div class="math-block" style="margin:6px 0;">$$\frac{4}{1-\delta} > 6 \iff \delta > \frac{1}{3}$$</div>
+    </div>
+    <div class="card">
+      <h4>企業の条件</h4>
+      <p>裏切りの一撃 ＝ $L$ で $10$。</p>
+      <div class="math-block" style="margin:6px 0;">$$\frac{4}{1-\delta} > 10 \iff \delta > \frac{3}{5}$$</div>
+    </div>
+  </div>
+  <p>下の計算機で $\delta$ を動かし、それぞれの「協調を続ける価値」と「裏切りの一撃」を比べてみよう。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">割引因子 δ と「協調を続ける価値 4/(1−δ)」</div>
+    <canvas id="canvas-repeat"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label>割引因子 $\delta$（将来をどれだけ重視するか） <span class="readout" id="r-d">0.50</span></label>
+        <input type="range" id="s-d" min="0.01" max="0.82" step="0.01" value="0.5">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <span class="item"><span class="k">協調の価値 4/(1−δ)：</span><span class="v" id="o-coop">—</span></span>
+      <span class="item"><span class="k">労働者の裏切り：</span><span class="v">6</span></span>
+      <span class="item"><span class="k">企業の裏切り：</span><span class="v">10</span></span>
+    </div>
+    <div class="verdict" id="v-repeat">—</div>
+  </div>
+
+  <div class="note">
+    <span class="tag">ここが本質</span>
+    <p>労働者は $\delta>\frac13$、企業は $\delta>\frac35$ で協調を維持できる。<strong>企業の方が裏切りのメリットが大きい</strong>（10 vs 6）ため、より高い $\delta$ が必要で、協調を実現させるのが難しい。双方がトリガー戦略をとることは、<strong>$\delta$ が十分大きければ（ここでは $\delta>\frac35$）部分ゲーム完全均衡になる</strong>。</p>
+  </div>
+
+  <h3>長期的関係がなくても協調できる場合</h3>
+  <p>この繰り返しゲームの考え方は、<strong>長期的関係による「評判」のメカニズム</strong>の背景にある。当事者同士が直接の長期的関係になくても、次のような工夫で協調を実現できることがある。</p>
+  <div class="split">
+    <div class="card">
+      <h4>コミュニティによる執行<br>（community enforcement）</h4>
+      <p>口コミなどで<strong>裏切り行動の情報を共有</strong>できれば、当事者が入れ替わっても協調を保てる。<br>具体例：観光地の飲食店（一見客が多くても、評判サイトがあれば手を抜けない）。</p>
+    </div>
+    <div class="card">
+      <h4>多面的な接触</h4>
+      <p>仕事以外の場面でも<strong>繰り返し顔を合わせる</strong>と、協調が実現しやすくなる。<br>具体例：独身寮、社宅など。</p>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">無限回繰り返しゲームで、協調維持に必要な $\delta$ が<strong>労働者は $1/3$、企業は $3/5$</strong> と異なるのはなぜか。「裏切りの一撃」の大きさ（6 と 10）に触れて説明しよう。その上で、「企業の方が協調を実現させるのが難しい」とはどういう意味か書こう。</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="労働者の裏切りの一撃は6、企業は10で…&#10;裏切りの利益が大きいほど、協調維持には …&#10;だから企業は …"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">ホールドアップ問題を、知らない人にも分かるように<strong>あなた自身の例</strong>で説明しよう（アルバイト・サークル・友人関係など、どんな場面でもよい）。そして、その場面で協調を実現させるにはどんな工夫が考えられるか書こう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="場面：…&#10;なぜ望ましい協力が起きにくいか（サンクコスト・裏切り）：…&#10;協調を実現する工夫（長期的関係・評判など）：…"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>技能形成</strong>：学校・公的職業訓練・OJT/OFF-JT。実務を通じた経験（OJT）の効果は大きく、生産性は40歳代を頂点とする逆U字型を描く。</li>
+    <li><strong>技能の三分類</strong>：一般的（他社に持ち運べる）・産業特殊的（同業なら使える）・企業特殊的（その会社でしか使えない）。誰が投資すべきかは種類で変わる。</li>
+    <li><strong>投資モデル</strong>：消費余暇モデルで生産性 $(1+aes)(1-e)$。教育 $e$ と自己啓発 $s$ は補完的。投資は若年期ほど多く行うのが合理的。</li>
+    <li><strong>ホールドアップ問題</strong>：企業特殊的投資はサンクコスト化し裏切られうるため、一回限りの均衡 $(D,L)$ では望ましい投資 $(C,H)$ が実現しない。</li>
+    <li><strong>解決</strong>：相対業績比較給と長期的関係。無限回繰り返しなら、$\delta$ が十分大きいとき（労働者 $>1/3$・企業 $>3/5$）トリガー戦略で協調を実現できる。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「企業特殊的な投資は、関係が続くという信頼があってはじめて行われる」</strong>ということ。一回限りでは囚人のジレンマで協調が壊れるが、<strong>長期的関係・評判・多面的接触</strong>が、本来望ましい協調行動を支える。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告</span>
+    <p>次回は <strong>昇進競争</strong> について学ぶ。今回ふれた「相対業績比較給」（高い結果を出した人に高賃金）の代表例である。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">事前学習</span>
+    <p>インターネットで<strong>企業経営者の経歴を複数人</strong>調べて、どのような経歴の人が、なぜ昇進したのかを考えてみよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">参考</span>
+    <p>ゲーム理論と繰り返しゲームをまだ学んでいない場合は、ミクロ経済学やゲーム理論の教科書を読んでみてほしい（共通教科書：嶋村紘輝 他（2002）『入門ミクロ経済学』中央経済社では第9章）。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第10回「新入社員の教育訓練 ― 技能形成・ホールドアップ・繰り返しゲーム」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s10-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* =========================================
+   消費余暇モデル：U(s) = (1-e)/2 (1+aes)(1-s)
+   最適 s* = (ae-1)/(2ae)（ae<=1 なら 0）
+   ========================================= */
+(function() {
+  const sA = document.getElementById("s-a");
+  const sE = document.getElementById("s-e");
+  const sS = document.getElementById("s-s");
+  if (!sA) return;
+  const rA = document.getElementById("r-a"), rE = document.getElementById("r-e"), rS = document.getElementById("r-s");
+  const oProd = document.getElementById("o-prod"), oFirm = document.getElementById("o-firm");
+  const oUtil = document.getElementById("o-util"), oSstar = document.getElementById("o-sstar");
+  const oEstar = document.getElementById("o-estar");
+  const btnAuto = document.getElementById("btn-auto");
+  const ctrlS = document.getElementById("ctrl-s");
+  const gTitle = document.getElementById("gt-leisure");
+  const v = document.getElementById("v-leisure");
+  const canvas = document.getElementById("canvas-leisure");
+  const E_MAX = 0.9; // e スライダーの上限に合わせる
+  let autoMode = false;
+  const dpr = window.devicePixelRatio || 1;
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+
+  function util(a, e, s) { return (1 - e) / 2 * (1 + a * e * s) * (1 - s); }
+  // 労働者の最適反応 s*(e)
+  function sStarOf(a, e) { const ae = a * e; let s = ae <= 1 ? 0 : (ae - 1) / (2 * ae); return s > 0.999 ? 0.999 : s; }
+  // 労働者が最適反応したときの企業利益
+  function firmProfit(a, e) { const s = sStarOf(a, e); return (1 + a * e * s) * (1 - e) / 2; }
+  // 労働者の反応を織り込んだ企業の最適投資 e*（[0, E_MAX] を走査）
+  function bestE(a) {
+    let be = 0, bp = -1;
+    for (let i = 0; i <= 900; i++) {
+      const e = i / 1000; if (e > E_MAX + 1e-9) break;
+      const p = firmProfit(a, e);
+      if (p > bp + 1e-12) { bp = p; be = e; }
+    }
+    return { e: be, profit: bp };
+  }
+
+  function draw() {
+    const a = +sA.value;
+    const e = +sE.value;
+    if (autoMode) { sS.value = sStarOf(a, e).toFixed(3); } // 労働者は最適反応
+    const s = +sS.value;
+    rA.textContent = a.toFixed(1);
+    rE.textContent = e.toFixed(2);
+    rS.textContent = s.toFixed(2);
+    const prod = (1 + a * e * s) * (1 - e);
+    const firm = prod / 2;
+    const u = util(a, e, s);
+    const sStar = sStarOf(a, e);
+    const best = bestE(a);
+    oProd.textContent = prod.toFixed(3);
+    oFirm.textContent = firm.toFixed(3);
+    oUtil.textContent = u.toFixed(3);
+    oSstar.textContent = sStar.toFixed(3);
+    oEstar.textContent = best.e < 0.0005 ? "0.000（=0）" : best.e.toFixed(3);
+
+    if (autoMode) {
+      if (Math.abs(e - best.e) < 0.02) {
+        v.className = "verdict";
+        v.innerHTML = `現在の $e$ は企業にとって<span class="ok">ほぼ最適</span>（$e^{*}=${best.e.toFixed(3)}$、利益 $${best.profit.toFixed(3)}$）。労働者は最適反応 $s^{*}=${sStar.toFixed(3)}$ を選んでいる。`;
+      } else if (e < best.e) {
+        v.className = "verdict";
+        v.innerHTML = `教育投資が<strong>少なめ</strong>：$e$ を増やすと企業の利益が上がる余地がある（最適は $e^{*}=${best.e.toFixed(3)}$、利益 $${best.profit.toFixed(3)}$）。`;
+      } else {
+        v.className = "verdict bad";
+        v.innerHTML = `教育投資が<strong>多すぎ</strong>：労働時間 $1-e$ を削りすぎている。$e$ を減らすと利益が上がる（最適は $e^{*}=${best.e.toFixed(3)}$）。`;
+      }
+    } else {
+      if (Math.abs(s - sStar) < 0.02) {
+        v.className = "verdict";
+        v.innerHTML = `現在の $s$ は労働者にとって<span class="ok">ほぼ最適</span>（$s^{*}=${sStar.toFixed(3)}$）。効用は最大付近にある。`;
+      } else if (s < sStar) {
+        v.className = "verdict";
+        v.innerHTML = `自己啓発が<strong>少なめ</strong>：$s$ を増やすと労働者の効用が上がる余地がある（最適は $s^{*}=${sStar.toFixed(3)}$）。`;
+      } else {
+        v.className = "verdict bad";
+        v.innerHTML = `自己啓発が<strong>多すぎ</strong>：消費にあてる余暇 $1-s$ を削りすぎている。$s$ を減らすと効用が上がる（最適は $s^{*}=${sStar.toFixed(3)}$）。`;
+      }
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    // ---- 描画 ----
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    const padL = 48, padR = 16, padT = 16, padB = 36;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+
+    if (autoMode) {
+      // 企業の利益 P(e)（労働者が最適反応）を e について描く
+      let pmax = 0;
+      for (let i = 0; i <= 100; i++) { pmax = Math.max(pmax, firmProfit(a, E_MAX * i / 100)); }
+      pmax = Math.max(pmax, 0.05) * 1.15;
+      const xOf = ev => x0 + (x1 - x0) * (ev / E_MAX);
+      const yOf = val => y0 - (y0 - y1) * (val / pmax);
+
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+      ctx.fillStyle = "#6b7280"; ctx.font = "11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText("0", x0, y0 + 16); ctx.fillText(E_MAX.toFixed(1), x1, y0 + 16);
+      ctx.fillText("企業の教育投資 e →", (x0 + x1) / 2, y0 + 28);
+      ctx.save(); ctx.translate(15, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText("企業の利益 P", 0, 0); ctx.restore();
+
+      // 利益曲線
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const ev = E_MAX * i / 120; const X = xOf(ev), Y = yOf(firmProfit(a, ev)); if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
+      ctx.stroke();
+
+      // 最適 e*
+      ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.2; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xOf(best.e), y0); ctx.lineTo(xOf(best.e), yOf(best.profit)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#92400e"; ctx.font = "10.5px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("e*=" + best.e.toFixed(2), xOf(best.e), yOf(best.profit) - 8);
+
+      // 現在の e 点
+      const X = xOf(e), Y = yOf(firmProfit(a, e));
+      ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(X, y0); ctx.lineTo(X, Y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#0e7490"; ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X, Y, 4.5, 0, 7); ctx.stroke();
+    } else {
+      // 労働者の効用 U(s) を s について描く（従来）
+      let umax = 0;
+      for (let i = 0; i <= 100; i++) { umax = Math.max(umax, util(a, e, i / 100)); }
+      umax = Math.max(umax, 0.05) * 1.15;
+      const xOf = t => x0 + (x1 - x0) * t;
+      const yOf = val => y0 - (y0 - y1) * (val / umax);
+
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+      ctx.fillStyle = "#6b7280"; ctx.font = "11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText("0", x0, y0 + 16); ctx.fillText("1", x1, y0 + 16);
+      ctx.fillText("自己啓発 s →", (x0 + x1) / 2, y0 + 28);
+      ctx.save(); ctx.translate(15, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText("労働者の効用 U", 0, 0); ctx.restore();
+
+      ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 100; i++) { const t = i / 100; const X = xOf(t), Y = yOf(util(a, e, t)); if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
+      ctx.stroke();
+
+      ctx.strokeStyle = "#047857"; ctx.lineWidth = 1.2; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xOf(sStar), y0); ctx.lineTo(xOf(sStar), yOf(util(a, e, sStar))); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#047857"; ctx.font = "10.5px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("s*=" + sStar.toFixed(2), xOf(sStar), yOf(util(a, e, sStar)) - 8);
+
+      ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(xOf(s), y0); ctx.lineTo(xOf(s), yOf(u)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#b45309"; ctx.beginPath(); ctx.arc(xOf(s), yOf(u), 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xOf(s), yOf(u), 4.5, 0, 7); ctx.stroke();
+    }
+  }
+
+  function setAuto(on) {
+    autoMode = on;
+    btnAuto.textContent = "労働者の最適反応を自動設定：" + (on ? "オン" : "オフ");
+    btnAuto.classList.toggle("active", on);
+    sS.disabled = on;
+    if (ctrlS) { ctrlS.style.opacity = on ? "0.5" : ""; ctrlS.title = on ? "自動設定中：労働者が最適反応 s* を選びます" : ""; }
+    if (gTitle) gTitle.textContent = on ? "企業の利益 P(e) と最適投資 e*（労働者は s* で反応）" : "労働者の効用 U(s) と最適な自己啓発 s*";
+    draw();
+  }
+  btnAuto.addEventListener("click", () => setAuto(!autoMode));
+
+  [sA, sE, sS].forEach(x => x.addEventListener("input", draw));
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+
+/* =========================================
+   ホールドアップ・ゲームの最適反応／ナッシュ均衡
+   ========================================= */
+(function() {
+  const btnBR = document.getElementById("btn-br");
+  const btnNash = document.getElementById("btn-nash");
+  if (!btnBR) return;
+  const cells = {
+    CH: document.getElementById("m-CH"), CL: document.getElementById("m-CL"),
+    DH: document.getElementById("m-DH"), DL: document.getElementById("m-DL")
+  };
+  const base = { CH: "4, 4", CL: "-2, 10", DH: "6, -6", DL: "0, 0" };
+  const v = document.getElementById("v-game");
+  let brOn = false, nashOn = false;
+
+  function render() {
+    // reset
+    Object.keys(cells).forEach(k => { cells[k].innerHTML = base[k]; cells[k].classList.remove("eq"); });
+    if (brOn) {
+      // 労働者の最適反応（列ごとに利得が大きい行）：H列→D(6)、L列→D(0)
+      cells.DH.innerHTML = '<span class="brw">6</span>, -6';
+      cells.DL.innerHTML = '<span class="brw">0</span>, 0';
+      // 企業の最適反応（行ごとに利得が大きい列）：C行→L(10)、D行→L(0)
+      cells.CL.innerHTML = (cells.CL.innerHTML === base.CL ? '-2, <span class="brf">10</span>' : cells.CL.innerHTML);
+      cells.DL.innerHTML = '<span class="brw">0</span>, <span class="brf">0</span>';
+    }
+    if (nashOn) { cells.DL.classList.add("eq"); }
+    let msg = [];
+    if (brOn) msg.push('<span style="color:var(--accent-2);font-weight:700">労働者</span>はどちらの列でも $D$（青）が最適。<span style="color:var(--accent-3);font-weight:700">企業</span>はどちらの行でも $L$（アンバー）が最適。');
+    if (nashOn) msg.push('両者の最適反応が一致する <strong>(D, L)=(0,0)</strong> が唯一のナッシュ均衡。本当は $(C,H)=(4,4)$ の方が両者とも得なのに実現しない（囚人のジレンマ）。');
+    v.innerHTML = msg.length ? msg.join("<br>") : "ボタンを押すと、各プレイヤーの最適反応とナッシュ均衡が表示されます。";
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+  }
+  btnBR.addEventListener("click", () => { brOn = !brOn; btnBR.classList.toggle("active", brOn); render(); });
+  btnNash.addEventListener("click", () => { nashOn = !nashOn; btnNash.classList.toggle("active", nashOn); render(); });
+})();
+
+/* =========================================
+   無限回繰り返し：協調の価値 4/(1-δ) vs 裏切り
+   労働者 δ>1/3、企業 δ>3/5
+   ========================================= */
+(function() {
+  const sD = document.getElementById("s-d");
+  if (!sD) return;
+  const rD = document.getElementById("r-d"), oCoop = document.getElementById("o-coop");
+  const v = document.getElementById("v-repeat");
+  const canvas = document.getElementById("canvas-repeat");
+  const dpr = window.devicePixelRatio || 1;
+  function resize() { canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; }
+  const yMax = 20;
+
+  function draw() {
+    const d = +sD.value;
+    const coop = 4 / (1 - d);
+    rD.textContent = d.toFixed(2);
+    oCoop.textContent = coop.toFixed(2);
+
+    const wOK = d > 1/3, fOK = d > 3/5;
+    if (fOK) {
+      v.className = "verdict";
+      v.innerHTML = `協調の価値 <strong>${coop.toFixed(2)}</strong> は 6 も 10 も上回る。<span class="ok">労働者・企業の両方が協調を維持できる</span>（$\\delta>3/5$）。トリガー戦略は部分ゲーム完全均衡。`;
+    } else if (wOK) {
+      v.className = "verdict bad";
+      v.innerHTML = `協調の価値 <strong>${coop.toFixed(2)}</strong> は労働者の裏切り6は上回るが、<span class="ng">企業の裏切り10には届かない</span>。企業が裏切るため協調は維持できない（$1/3<\\delta\\le 3/5$）。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `協調の価値 <strong>${coop.toFixed(2)}</strong> は<span class="ng">労働者の裏切り6にも届かない</span>。双方とも裏切るため協調はまったく維持できない（$\\delta\\le 1/3$）。`;
+    }
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([v]);
+
+    resize();
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.clearRect(0, 0, W, H);
+    const padL = 44, padR = 18, padT = 16, padB = 36;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const dMax = 0.82;
+    const xOf = t => x0 + (x1 - x0) * (t / dMax);
+    const yOf = val => y0 - (y0 - y1) * (Math.min(val, yMax) / yMax);
+
+    // 軸
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "11px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+    ctx.fillText("0", x0, y0 + 16);
+    ctx.fillText("δ", (x0 + x1) / 2, y0 + 28);
+    [0.2, 0.4, 0.6, 0.8].forEach(t => { ctx.fillText(t.toFixed(1), xOf(t), y0 + 16); });
+    ctx.textAlign = "right";
+    [0, 5, 10, 15, 20].forEach(val => { ctx.fillText(val, x0 - 6, yOf(val) + 4); });
+
+    // 裏切りライン：労働者6（青破線）、企業10（アンバー破線）
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x0, yOf(6)); ctx.lineTo(x1, yOf(6)); ctx.stroke();
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x0, yOf(10)); ctx.lineTo(x1, yOf(10)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign = "left"; ctx.font = "10.5px 'Noto Sans JP', sans-serif";
+    ctx.fillStyle = "#0e7490"; ctx.fillText("労働者の裏切り 6", x0 + 6, yOf(6) - 5);
+    ctx.fillStyle = "#b45309"; ctx.fillText("企業の裏切り 10", x0 + 6, yOf(10) - 5);
+
+    // 閾値の縦線 1/3, 3/5
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+    [1/3, 3/5].forEach(t => { ctx.beginPath(); ctx.moveTo(xOf(t), y0); ctx.lineTo(xOf(t), y1); ctx.stroke(); });
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#64748b"; ctx.textAlign = "center"; ctx.font = "10px 'JetBrains Mono', monospace";
+    ctx.fillText("1/3", xOf(1/3), y1 + 8);
+    ctx.fillText("3/5", xOf(3/5), y1 + 8);
+
+    // 協調の価値曲線 4/(1-δ)
+    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 2.8; ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 200; i++) {
+      const t = dMax * i / 200; const val = 4 / (1 - t);
+      const X = xOf(t), Y = yOf(val);
+      if (val > yMax) { if (started) { ctx.lineTo(X, yOf(yMax)); } break; }
+      if (!started) { ctx.moveTo(X, Y); started = true; } else ctx.lineTo(X, Y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#1e3a8a"; ctx.textAlign = "left"; ctx.font = "10.5px 'Noto Sans JP', sans-serif";
+    ctx.fillText("4/(1−δ)", xOf(0.5), yOf(8) - 6);
+
+    // 現在の δ 点
+    const cy = yOf(coop);
+    ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(xOf(d), y0); ctx.lineTo(xOf(d), cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(xOf(d), cy, 4.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(xOf(d), cy, 4.5, 0, 7); ctx.stroke();
+  }
+  sD.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  setTimeout(draw, 60);
+})();
+</script>
+</body>
+</html>
